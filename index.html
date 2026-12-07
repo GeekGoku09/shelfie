@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f3">
+  <title>Shelfie — Smart stock. Simple shop.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Shelfie home" data-navigate="home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">shelfie<span class="brand-period">.</span><small>Smart stock. Simple shop.</small></span>
+      </a>
+      <div class="nav-label">Shop floor</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-view="home"><span class="nav-icon icon-overview" aria-hidden="true"></span>Overview</button>
+        <button class="nav-item" type="button" data-view="inventory"><span class="nav-icon icon-inventory" aria-hidden="true"></span>Inventory<span class="nav-count" id="navProductCount">0</span></button>
+        <button class="nav-item" type="button" data-view="history"><span class="nav-icon icon-history" aria-hidden="true"></span>Stock history</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="shop-switcher"><span class="shop-avatar" aria-hidden="true">S</span><span><strong>My grocery shop</strong><small>Single store</small></span><span class="shop-menu" aria-hidden="true">⌄</span></div>
+      <div class="sidebar-foot">Made for the everyday shop.</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="date-stamp" id="dateStamp"></div>
+        <div class="topbar-right"><span class="sync-status"><span class="sync-dot"></span>Saved on this device</span><span class="user-avatar" aria-label="Shop owner">S</span></div>
+      </header>
+      <section class="view active" id="view-home" aria-labelledby="homeTitle">
+        <div class="page-heading home-heading">
+          <div><p class="eyebrow">Your shop, in good shape</p><h1 id="homeTitle">Good day, shopkeeper.</h1><p class="page-subtitle">Here’s what’s happening on your shelves today.</p></div>
+          <div class="heading-actions"><button class="button button-quiet" type="button" data-open-sale><span class="button-plus">−</span> Record a sale</button><button class="button button-primary" type="button" data-open-product><span class="button-plus">+</span> Add product</button></div>
+        </div>
+        <div class="summary-strip" aria-label="Inventory summary">
+          <div class="summary-item"><span class="summary-label">Products</span><strong id="metricProducts">0</strong><span class="summary-note">in your inventory</span></div>
+          <div class="summary-item"><span class="summary-label">Units on hand</span><strong id="metricUnits">0</strong><span class="summary-note">across all products</span></div>
+          <div class="summary-item summary-warning"><span class="summary-label">Running low</span><strong id="metricLow">0</strong><span class="summary-note">at or below reorder level</span></div>
+          <div class="summary-item summary-danger"><span class="summary-label">Out of stock</span><strong id="metricOut">0</strong><span class="summary-note">need a restock</span></div>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel alerts-panel" aria-labelledby="alertsTitle"><div class="panel-heading"><div><h2 id="alertsTitle">Needs a look</h2><p>Products close to running out.</p></div><button class="text-button" type="button" data-navigate="inventory">View inventory <span aria-hidden="true">↗</span></button></div><div id="alertList" class="alert-list"></div></section>
+          <section class="panel recent-panel" aria-labelledby="recentTitle"><div class="panel-heading"><div><h2 id="recentTitle">Recently moved</h2><p>Your latest stock changes.</p></div><button class="text-button" type="button" data-navigate="history">Full history <span aria-hidden="true">↗</span></button></div><div id="recentList" class="recent-list"></div></section>
+        </div>
+        <div class="home-footer"><span class="footer-spark" aria-hidden="true">✳</span><p><strong>A little check-in goes a long way.</strong> Update your stock as you sell and Shelfie will keep your counts in step.</p><button type="button" class="text-button" data-open-adjust>Update stock <span aria-hidden="true">→</span></button></div>
+      </section>
+      <section class="view" id="view-inventory" aria-labelledby="inventoryTitle" hidden>
+        <div class="page-heading"><div><p class="eyebrow">The full shelf</p><h1 id="inventoryTitle">Inventory</h1><p class="page-subtitle">Keep every product and quantity up to date.</p></div><div class="heading-actions"><button class="button button-quiet" type="button" data-open-sale><span class="button-plus">−</span> Record a sale</button><button class="button button-primary" type="button" data-open-product><span class="button-plus">+</span> Add product</button></div></div>
+        <section class="panel inventory-panel" aria-label="Product inventory">
+          <div class="inventory-toolbar">
+            <label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Search products</span><input id="searchInput" type="search" placeholder="Search your products" autocomplete="off"></label>
+            <label class="select-wrap"><span class="sr-only">Filter by category</span><select id="categoryFilter"><option value="">All categories</option></select></label>
+            <label class="select-wrap"><span class="sr-only">Filter by stock status</span><select id="statusFilter"><option value="">Any stock level</option><option value="healthy">In stock</option><option value="low">Running low</option><option value="out">Out of stock</option></select></label>
+            <span class="result-count" id="resultCount"></span>
+          </div>
+          <div class="table-wrap"><table class="inventory-table">
+            <thead><tr><th><button class="sort-button" type="button" data-sort="name">Product <span class="sort-mark">↕</span></button></th><th><button class="sort-button" type="button" data-sort="category">Category <span class="sort-mark">↕</span></button></th><th><button class="sort-button" type="button" data-sort="quantity">Quantity <span class="sort-mark">↕</span></button></th><th>Reorder at</th><th><button class="sort-button" type="button" data-sort="price">Price <span class="sort-mark">↕</span></button></th><th>Status</th><th><span class="sr-only">Product actions</span></th></tr></thead>
+            <tbody id="productRows"></tbody>
+          </table><div id="emptyInventory" class="empty-state" hidden><span class="empty-illustration" aria-hidden="true">▤</span><h3 id="emptyTitle">No products yet</h3><p id="emptyMessage">Add your first product to start keeping count.</p><button type="button" class="button button-primary" data-open-product>Add your first product</button></div></div>
+        </section>
+        <p class="data-note"><span class="lock-mark" aria-hidden="true">⌑</span> Your inventory is saved in this browser on this device.</p>
+      </section>
+      <section class="view" id="view-history" aria-labelledby="historyTitle" hidden>
+        <div class="page-heading"><div><p class="eyebrow">Every count has a story</p><h1 id="historyTitle">Stock history</h1><p class="page-subtitle">A clear record of what changed and why.</p></div><div class="heading-actions"><button class="button button-primary" type="button" data-open-adjust><span class="button-plus">±</span> Update stock</button></div></div>
+        <section class="panel history-panel" aria-label="Stock movement history"><div class="history-head"><span>Product</span><span>Change</span><span>Reason</span><span>When</span></div><div id="historyList" class="history-list"></div><div id="emptyHistory" class="empty-state compact-empty" hidden><span class="empty-illustration" aria-hidden="true">↗</span><h3>No stock changes yet</h3><p>Your updates and sales will appear here.</p><button type="button" class="button button-primary" data-open-adjust>Update stock</button></div></section>
+      </section>
+    </main>
+  </div>
+  <dialog class="modal" id="productDialog" aria-labelledby="productDialogTitle">
+    <form id="productForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">Product details</p><h2 id="productDialogTitle">Add a product</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="editingProductId"><div class="form-grid">
+        <label class="field field-wide">Product name<input id="productName" required maxlength="80" placeholder="e.g. Basmati rice"></label>
+        <label class="field">Category<input id="productCategory" list="categoryOptions" required maxlength="40" placeholder="e.g. Grains"><datalist id="categoryOptions"><option value="Grains"><option value="Pulses"><option value="Dairy"><option value="Cooking oil"><option value="Snacks"><option value="Beverages"><option value="Household"></datalist></label>
+        <label class="field">Unit<select id="productUnit" required><option>Piece</option><option>Packet</option><option>Kg</option><option>g</option><option>Litre</option><option>ml</option><option>Dozen</option><option>Bottle</option><option>Box</option></select></label>
+        <label class="field" id="initialStockWrap">Starting quantity<input id="productQuantity" type="number" min="0" step="0.01" value="0" required><small>Count what’s on the shelf right now.</small></label>
+        <div class="field field-stock-note" id="editStockNote" hidden><span>To change stock, use <strong>Update stock</strong> so the change is recorded in your history.</span></div>
+        <label class="field">Reorder level<input id="productReorder" type="number" min="0" step="0.01" value="5" required><small>We’ll flag stock at or below this amount.</small></label>
+        <label class="field field-wide">Price per unit<div class="input-prefix"><span>₹</span><input id="productPrice" type="number" min="0" step="0.01" value="0" required></div></label>
+      </div><div class="modal-actions"><button type="button" class="button button-quiet close-dialog">Cancel</button><button type="submit" class="button button-primary" id="saveProductButton">Add product</button></div>
+    </form>
+  </dialog>
+  <dialog class="modal" id="adjustDialog" aria-labelledby="adjustDialogTitle">
+    <form id="adjustForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">Keep the count right</p><h2 id="adjustDialogTitle">Update stock</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <label class="field">Product<select id="adjustProduct" required></select></label><div class="form-grid form-grid-tight"><label class="field">Change type<select id="adjustType"><option value="add">Add stock</option><option value="reduce">Reduce stock</option><option value="set">Correct count</option></select></label><label class="field" id="adjustAmountLabel">Quantity<input id="adjustAmount" type="number" min="0.01" step="0.01" required placeholder="0"></label></div>
+      <p class="current-stock" id="currentStock"></p><label class="field">Reason<input id="adjustReason" maxlength="100" placeholder="e.g. New delivery, damaged goods"></label><div class="modal-actions"><button type="button" class="button button-quiet close-dialog">Cancel</button><button type="submit" class="button button-primary">Save stock update</button></div>
+    </form>
+  </dialog>
+  <dialog class="modal" id="saleDialog" aria-labelledby="saleDialogTitle">
+    <form id="saleForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">Stock adjusts as you sell</p><h2 id="saleDialogTitle">Record a sale</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <label class="field">Product<select id="saleProduct" required></select></label><div class="form-grid form-grid-tight"><label class="field">Quantity sold<input id="saleQuantity" type="number" min="0.01" step="0.01" required placeholder="0"></label><div class="field"><span class="field-label">Available now</span><div class="available-stock" id="saleAvailable">—</div></div></div>
+      <label class="field">Note <span class="optional-label">Optional</span><input id="saleNote" maxlength="100" placeholder="e.g. Morning sale"></label><div class="modal-actions"><button type="button" class="button button-quiet close-dialog">Cancel</button><button type="submit" class="button button-primary">Save sale</button></div>
+    </form>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
